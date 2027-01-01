@@ -27,10 +27,16 @@ jobs:
           assert manifest["version"] == tag
           assert Path(f"RELEASE_NOTES_{tag}.md").is_file()
           PY
-      - name: Publish the verified tag as a prerelease
+      - name: Verify an existing prerelease or publish the verified tag
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Publishing in GitHub's release editor can create the tag and release together.
+          if existing=$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --json isDraft,isPrerelease,url); then
+            jq -e 'select(.isPrerelease and (.isDraft | not)) | .url' <<< "$existing"
+            exit 0
+          fi
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
             --verify-tag --prerelease --latest=false \
             --title "Schluter Floor Heat Extended $GITHUB_REF_NAME (Beta 3)" \
