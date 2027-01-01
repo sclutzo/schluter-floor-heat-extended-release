@@ -98,7 +98,7 @@ class ConfigFlowPolicyTest(unittest.TestCase):
         self.assertNotIn("async_add_external_statistics", flow)
         manifest = json.loads((COMPONENT / "manifest.json").read_text())
         self.assertTrue(manifest.get("config_flow", False))
-        self.assertEqual(manifest["version"], "1.1.0b2")
+        self.assertEqual(manifest["version"], "1.1.0b3")
 
     def test_ui_translation_keys_exist_and_match(self):
         strings = json.loads((COMPONENT / "strings.json").read_text())

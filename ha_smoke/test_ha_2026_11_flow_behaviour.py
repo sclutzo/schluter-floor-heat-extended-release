@@ -1,4 +1,4 @@
-"""Exercise real Home Assistant 2026.11 config-flow methods offline.
+"""Exercise Home Assistant config-flow methods offline on both tested Core versions.
 
 All Schluter authentication requests, HA state and platform forwards are
 mocked. Never contact the provider or use genuine credentials.

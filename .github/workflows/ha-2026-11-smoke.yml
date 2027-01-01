@@ -1,4 +1,4 @@
-name: HA 2026.11 integration API smoke
+name: Home Assistant climate compatibility
 on:
   push:
     branches:
@@ -11,12 +11,16 @@ jobs:
   real-home-assistant-imports:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        core: ['2026.11.0', '2026.12.4']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
-      - name: Install Home Assistant 2026.11.0
-        run: python -m pip install 'homeassistant==2026.11.0'
-      - name: Validate integration imports and 2026.11 API contracts
-        run: python -m unittest discover -s ha_smoke -p 'test_*.py' -v
+      - name: Install Home Assistant ${{ matrix.core }}
+        run: python -m pip install 'homeassistant==${{ matrix.core }}'
+      - name: Validate integration imports and API contracts
+        run: python -W error::RuntimeWarning -m unittest discover -s ha_smoke -p 'test_*.py' -v

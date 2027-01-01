@@ -1,0 +1,37 @@
+name: Publish Beta 3 prerelease
+on:
+  push:
+    tags: ['1.1.0b3']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.repository == 'sclutzo/schluter-floor-heat-extended-release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify release identity
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          tag = os.environ["GITHUB_REF_NAME"]
+          manifest = json.loads(Path("custom_components/schluter_heat_extended/manifest.json").read_text())
+          assert manifest["version"] == tag
+          assert Path(f"RELEASE_NOTES_{tag}.md").is_file()
+          PY
+      - name: Publish the verified tag as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --prerelease --latest=false \
+            --title "Schluter Floor Heat Extended $GITHUB_REF_NAME (Beta 3)" \
+            --notes-file "RELEASE_NOTES_${GITHUB_REF_NAME}.md"

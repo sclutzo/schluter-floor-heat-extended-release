@@ -101,7 +101,7 @@ class ConfigEntryRuntimeTest(unittest.TestCase):
         self.assertIn("entry.runtime_data = account", init)
         self.assertIn("entry.async_on_unload(", init)
         self.assertIn("config_entry_id", init)
-        self.assertIn("vol.Optional(DOMAIN)", init)
+        self.assertIn("probatio.Optional(DOMAIN)", init)
         self.assertIn("if DOMAIN not in config:", init)
         self.assertIn("async def async_setup_entry(hass, entry, async_add_entities)", climate)
         self.assertIn('f"schluter_heat_extended_{serial_number}"', climate)

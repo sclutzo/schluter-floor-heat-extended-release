@@ -15,7 +15,6 @@ from datetime import UTC, datetime
 from typing import Any
 
 from requests import RequestException
-import voluptuous as vol
 import probatio
 
 from homeassistant.components.climate import (
@@ -614,7 +613,7 @@ class SchluterThermostat(CoordinatorEntity, ClimateEntity):
         return attributes
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         """Return the current temperature."""
         if not self.thermostat_data:
             return None
@@ -630,7 +629,7 @@ class SchluterThermostat(CoordinatorEntity, ClimateEntity):
         return None
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         """Return the target temperature."""
         if not self.thermostat_data:
             return None
@@ -680,7 +679,7 @@ class SchluterThermostat(CoordinatorEntity, ClimateEntity):
         return ClimateEntityFeature.TARGET_TEMPERATURE
 
     @property
-    def temperature_unit(self) -> str:
+    def native_temperature_unit(self) -> str:
         """Return Celsius because the API sends 2250 (22.5C)."""
         # Home Assistant will auto-convert this to F on your dashboard
         return UnitOfTemperature.CELSIUS
@@ -750,7 +749,7 @@ class SchluterThermostat(CoordinatorEntity, ClimateEntity):
         native_temperature = TemperatureConverter.convert(
             display_temperature,
             self.hass.config.units.temperature_unit,
-            self.temperature_unit,
+            self.native_temperature_unit,
         )
         await self.async_set_temperature(
             temperature=native_temperature, end_time=expiry
@@ -816,7 +815,7 @@ class SchluterThermostat(CoordinatorEntity, ClimateEntity):
         matches = False
         if refresh_ok and self.thermostat_data is not None:
             try:
-                actual_c = self.target_temperature
+                actual_c = self.native_target_temperature
                 expected_c = round(clamped_c * 100) / 100
                 matches = (
                     actual_c is not None

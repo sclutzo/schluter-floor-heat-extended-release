@@ -1,9 +1,8 @@
-# Marketplace custom-repository test plan — beta 1.1.0b1
+# Marketplace custom-repository test plan — beta 1.1.0b3
 
-> **Do not perform until the repository is explicitly approved for public
-> visibility, a versioned beta GitHub release exists, and HACS validation passes.**
-> The official Marketplace catalog does **not** need to list this integration
-> for a custom-repository test.
+Use this checklist to test a clean install after the GitHub prerelease is
+published and HACS validation passes. Installation through a custom repository
+is separate from inclusion in the official catalog.
 
 ## 1. Use a disposable Home Assistant test VM
 
@@ -25,12 +24,12 @@ installation that already contains a manually copied Schluter integration.
 2. In **Settings → Marketplace**, use the menu for **Add from link** or
    **Custom repositories** (wording may vary with the installed Marketplace).
    Enter the GitHub repository URL and select the **Integration** type if asked.
-3. The published GitHub **pre-release tag must be exactly `1.1.0b1`**, matching
+3. The published GitHub **pre-release tag must be exactly `1.1.0b3`**, matching
    `custom_components/schluter_heat_extended/manifest.json` (no leading `v`).
    On the repository's **Marketplace device page**, enable the normally disabled
    **Pre-release** entity, then switch **Pre-release** on. Marketplace shows
    stable releases by default, so the beta otherwise may not appear.
-4. Select the available **`1.1.0b1` pre-release**, then install. If missing,
+4. Select the available **`1.1.0b3` pre-release**, then install. If missing,
    confirm the repository is public, the GitHub release was *published*
    (a tag or release draft alone is insufficient), the pre-release switch is
    on, and the HACS validation workflow passed.

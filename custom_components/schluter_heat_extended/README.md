@@ -1,8 +1,13 @@
-# Schluter Floor Heat Extended — v1.1.0b2 release candidate
+# Schluter Floor Heat Extended 1.1.0b3 (Beta 3)
 
-**Unofficial beta Home Assistant custom integration.** This build was validated
-on Home Assistant 2026.11. It is not affiliated with or supported by Schluter
-Systems or Home Assistant.
+This unofficial Home Assistant integration requires Core 2026.11.0 or newer.
+Compatibility tests passed on Core 2026.11.0 and 2026.12.4. Schluter Systems
+and Home Assistant do not sponsor or support this integration.
+
+Beta 3 uses Home Assistant's native climate temperature properties. Existing
+entity IDs, service names, thermostat schedules, and energy statistic IDs
+are unchanged. For a Beta 2 upgrade, back up Home Assistant, update the
+integration, and restart Core. Keep the existing configuration entry.
 
 ## Installation and Home Assistant login
 
@@ -52,16 +57,11 @@ integration does not overwrite existing dashboards.
 
 ## Release status and limitations
 
-On November 10, 2026, the development VM showed functioning temperature
-overrides, schedules, an observed scheduled heating transition, and Recorder
-history preserved across restart (146 known hourly intervals, zero missing
-completed hours, no pending Recorder writes or errors). A historical stale
-warning cleared after the integration rechecked the report.
-
-Broader multi-device/time-zone real-hardware testing, extended authentication
-and Recorder soak tests, independent licensing/security review, and public HACS
-validation remain outstanding. No automatic historical energy backfill is
-claimed. Cloud service compatibility can change.
+Manual testing on Core 2026.12.4 confirmed the compatibility fix with one
+thermostat. The dashboard showed current and target temperatures after restart,
+the weekly schedule matched, and Recorder preserved the existing energy series.
+Multi-device and multi-zone hardware coverage remains limited. Cloud service
+compatibility may change. Historical energy backfill is not guaranteed.
 
 **Never commit account credentials, tokens, authentication caches, raw session
 traces, or private thermostat identifiers.**

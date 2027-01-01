@@ -1,10 +1,11 @@
-# 1.1.0b1 — beta release notes (draft)
+# Schluter Floor Heat Extended releases
 
-**Status:** Pre-release candidate, prepared for manual Marketplace custom-repository testing; this is not an official Marketplace catalog listing.
+- [1.1.0b3 — Native climate temperatures](RELEASE_NOTES_1.1.0b3.md)
+- [1.1.0b2 — Initial thermostat timezone setup](RELEASE_NOTES_1.1.0b2.md)
 
-**Tag:** `1.1.0b1` — exactly matches the integration's `manifest.json` version (no leading `v`).
+## 1.1.0b1 — Initial public beta
 
-## New in this beta
+### Features
 
 - Home Assistant UI login, reauthentication and per-device IANA timezone configuration.
 - Climate integration for Schluter Wi-Fi floor-heat thermostats.
@@ -26,4 +27,4 @@ Only the Home Assistant custom integration under `custom_components/schluter_hea
 
 Take a Home Assistant backup and preserve Recorder, `.storage` and per-device statistic IDs. Do not run a legacy YAML instance, the built-in Schluter integration, and this UI integration against the same thermostat simultaneously. Compare energy status and schedules before and after an upgrade.
 
-**Distribution:** A public, signed-off tagged beta release and custom-repository installation test will be created only after the maintainer approves publication. This note is not proof of Marketplace catalog approval.
+**Distribution:** GitHub prerelease `1.1.0b1` for custom-repository testing.

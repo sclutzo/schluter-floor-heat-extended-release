@@ -10,8 +10,8 @@ from __future__ import annotations
 from datetime import timedelta
 import logging
 
+import probatio
 from requests import RequestException, Session
-import voluptuous as vol
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME, Platform
@@ -36,16 +36,16 @@ SCHLUTER_CONFIG_FILE = ".schluter_heat_extended.conf"
 API_TIMEOUT = 10
 SESSION_REFRESH_INTERVAL = timedelta(minutes=15)
 
-CONFIG_SCHEMA = vol.Schema(
+CONFIG_SCHEMA = probatio.Schema(
     {
-        vol.Optional(DOMAIN): vol.Schema(
+        probatio.Optional(DOMAIN): probatio.Schema(
             {
-                vol.Required(CONF_USERNAME): cv.string,
-                vol.Required(CONF_PASSWORD): cv.string,
+                probatio.Required(CONF_USERNAME): cv.string,
+                probatio.Required(CONF_PASSWORD): cv.string,
             }
         )
     },
-    extra=vol.ALLOW_EXTRA,
+    extra=probatio.ALLOW_EXTRA,
 )
 
 

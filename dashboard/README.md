@@ -4,7 +4,7 @@ These are **optional** Home Assistant dashboard cards for the
 `schluter_heat_extended` integration. You can use the full-size thermostat card
 or the smaller compact version, and add the **energy chart as a separate card**.
 
-**Current Beta 2 installation:** Marketplace installs the thermostat
+**Beta 3 installation:** Marketplace installs the thermostat
 **integration**, but does **not yet** copy or register these optional dashboard
 files. The steps below are manual. Automatic dashboard-resource installation
 is being considered for a later beta.

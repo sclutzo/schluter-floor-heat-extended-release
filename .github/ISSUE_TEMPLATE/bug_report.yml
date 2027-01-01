@@ -13,15 +13,15 @@ body:
     id: ha_version
     attributes:
       label: Home Assistant version
-      description: Example 2026.11.1
-      placeholder: "2026.11.1"
+      description: Example 2026.12.4
+      placeholder: "2026.12.4"
     validations:
       required: true
   - type: input
     id: integration_version
     attributes:
       label: Schluter Floor Heat Extended version
-      placeholder: "1.1.0b1"
+      placeholder: "1.1.0b3"
     validations:
       required: true
   - type: dropdown

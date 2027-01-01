@@ -10,7 +10,9 @@ If GitHub private vulnerability reporting is available for this repository, use 
 
 ## Supported versions
 
-The `1.1.0b1` beta is the only planned initial public version, pending approval. The project currently provides no guaranteed security-update SLA. Use current supported Home Assistant releases and keep a separate backup of persistent Recorder/energy history.
+The current testing release is `1.1.0b3`. The minimum supported Home Assistant Core
+version is `2026.11.0`. The project offers no guaranteed security-update SLA.
+Keep a separate backup of Recorder and energy history.
 
 ## Operational safeguards
 

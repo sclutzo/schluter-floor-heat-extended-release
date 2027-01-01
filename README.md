@@ -6,10 +6,20 @@
 
 > **Unofficial beta.** This is an independent Home Assistant custom integration for Schluter DITRA-HEAT Wi-Fi thermostats. It is **not** made, endorsed, or supported by Schluter Systems or the Home Assistant project. Published beta versions can be installed using a Home Assistant Marketplace custom repository; this is not an official Marketplace catalog listing.
 
-**Version:** `1.1.0b2`  
-**Minimum tested Home Assistant:** `2026.11.0`  
+**Version:** [`1.1.0b3` (Beta 3)](RELEASE_NOTES_1.1.0b3.md)
+
+**Home Assistant Core:** Minimum `2026.11.0` · Verified on `2026.11.0` and `2026.12.4`
+
 **Integration domain:** `schluter_heat_extended`  
 **Current testing:** One physical thermostat, with UI setup and per-device timezone selection. Multi-thermostat installations and other regional timezones have offline test coverage but have not been verified on additional physical devices.
+
+## What's new in Beta 3
+
+The integration now reports the current temperature, target, and unit through
+Home Assistant's native climate properties. This fixes three startup warnings.
+Temperatures still appear in your selected units, and existing dashboard cards,
+automations, and service calls keep their current names. Beta 3 also fixes a
+validation-library warning that could appear when the integration loaded first.
 
 ## Features
 
@@ -21,15 +31,18 @@
 - Independent per-thermostat statistic IDs and explicit time zone configuration
 - Optional **full-size and compact thermostat cards**, plus a **separate energy card**, all in [dashboard/](dashboard/README.md)
 
-## Install for a controlled beta test
+## Install or upgrade Beta 3
 
-**Do not replace a working integration without first backing up Home Assistant, its Recorder database and any integration-specific state.** This is a prerelease candidate.
+**Do not replace a working integration without first backing up Home Assistant, its Recorder database and any integration-specific state.** This is a beta release.
 
 For a manual installation, copy only `custom_components/schluter_heat_extended/` to `/config/custom_components/schluter_heat_extended/`, validate configuration and restart Home Assistant Core. Then use **Settings → Devices & services → Add integration → Schluter Floor Heat Extended** and enter your Schluter account credentials in Home Assistant's UI. Assign and verify an **IANA time zone for each thermostat** in the integration's options before relying on hourly energy statistics.
 
 Do **not** simultaneously enable the built-in `schluter:` integration or an older YAML configuration of `schluter_heat_extended:`. For a migration, preserve `/config/.storage/`, Recorder history and the original per-device external statistic ID; do not delete and re-add the integration simply to upgrade.
 
-**Marketplace custom-repository testing** will be performed only after this clean-history repository is explicitly approved for public visibility and has a tagged beta release. Being available as a custom repository is not the same as acceptance into the official Marketplace catalog. The [safe VM testing plan](docs/MARKETPLACE_TEST_PLAN.md) covers that process.
+For a Marketplace or HACS installation, add this repository as a custom
+integration repository, enable pre-releases, and choose `1.1.0b3`. Restart Core
+after upgrading. Beta 2 users can keep their configuration entries,
+dashboard resources, and Recorder history. See the [installation checklist](docs/MARKETPLACE_TEST_PLAN.md).
 
 ## Optional thermostat dashboards
 
@@ -39,7 +52,11 @@ The dashboard files are **not installed automatically** by the integration.
 
 ## Tested behavior and limitations
 
-Live beta testing on Home Assistant 2026.11 confirmed UI account setup, both thermostat-card layouts, controlled schedule edits and readback, a real scheduled heating transition, energy-ledger preservation after Core restart, Recorder reconciliation, and clearing a stale historical-day flag.
+Automated compatibility tests ran on Core `2026.11.0` and `2026.12.4`.
+On Core `2026.12.4`, the climate fix passed manual testing on a physical
+thermostat. After a Core restart, the active override and target persisted,
+the seven-day schedule matched, and Recorder added new energy readings.
+Pre-existing gaps in hourly history remain possible.
 
 - Only one physical thermostat has been tested. Multi-device and non-U.S.-Eastern device behavior is still experimental and intentionally fails closed when hourly time mapping cannot be verified.
 - External hourly statistics track forward from a persisted anchor. **No historical backfill is promised.** Ambiguous or DST-transition hours are not invented.
@@ -52,4 +69,4 @@ This project contains modifications based on the Apache-2.0 Home Assistant Core 
 
 Use the [Issues](../../issues) page for reproducible reports. Include Home Assistant and integration version, redacted relevant logs and reproduction steps. **Never include secrets or serial numbers.**
 
-*There is currently no official Marketplace catalog listing or published GitHub beta release. The intended initial test tag is `1.1.0b1`, matching `manifest.json`.*
+[Release history](RELEASE_NOTES.md)

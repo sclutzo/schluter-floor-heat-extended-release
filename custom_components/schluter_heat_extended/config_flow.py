@@ -1,6 +1,6 @@
 """Home Assistant UI configuration and safe reauthentication for Schluter Extended.
 
-Version 1.1.0b2 asks for per-device timezones during first-time setup.
+Since 1.1.0b2, setup asks for per-device timezones during first-time setup.
 The UI flow blocks legacy YAML duplicates and requires verified timezones.
 """
 
